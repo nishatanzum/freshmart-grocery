@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FreshMart online grocery shopping" />
+  <title>FreshMart | Online Grocery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✳</span> Fresh<span>Mart</span></a>
+    <nav><a href="#shop">Shop</a><a href="#why-us">Why FreshMart</a><a href="#footer">Contact</a></nav>
+    <button class="cart-button" id="cartToggle">🛒 Cart <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">FRESHNESS DELIVERED</span>
+        <h1>Good food.<br><em>Good mood.</em></h1>
+        <p>Your everyday groceries, handpicked with care and delivered to your doorstep.</p>
+        <a class="primary-button" href="#shop">Shop groceries <span>→</span></a>
+        <div class="hero-note"><span>✓</span> Fresh picks · Fair prices · Easy ordering</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-circle"></div>
+        <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1100" alt="Fresh vegetables in a grocery basket">
+        <div class="floating-tag"><b>100%</b><small>Fresh picks</small></div>
+      </div>
+    </section>
+
+    <section class="benefits" id="why-us">
+      <div><span>🥬</span><p><b>Fresh quality</b><small>Carefully selected produce</small></p></div>
+      <div><span>🚚</span><p><b>Easy delivery</b><small>To your doorstep</small></p></div>
+      <div><span>♡</span><p><b>Fair prices</b><small>Value in every basket</small></p></div>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <div><span class="eyebrow">THE DAILY GOODNESS</span><h2>Shop our groceries</h2><p>Find your fresh favourites.</p></div>
+        <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Search groceries..." /></div>
+      </div>
+      <div class="category-list" id="categoryList"><button class="category active" data-category="All">All items</button></div>
+      <div class="product-grid" id="productGrid"><div class="loading">Loading fresh products...</div></div>
+    </section>
+
+    <section class="newsletter">
+      <div><span class="eyebrow">A LITTLE FRESHNESS IN YOUR INBOX</span><h2>Make everyday delicious.</h2><p>Fresh picks for your everyday table.</p></div>
+      <a href="#shop" class="light-button">Explore groceries →</a>
+    </section>
+  </main>
+
+  <footer id="footer"><a class="brand" href="#"><span class="brand-mark">✳</span> Fresh<span>Mart</span></a><p>Fresh groceries, happier homes.</p><small>© 2026 FreshMart. Academic project demo.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-heading"><div><span class="eyebrow">YOUR BASKET</span><h2>Shopping cart</h2></div><button class="icon-button" id="closeCart" aria-label="Close cart">✕</button></div>
+    <div id="cartItems" class="cart-items"><p class="empty-cart">Your basket is empty.</p></div>
+    <div class="cart-bottom"><div class="total-line"><span>Subtotal</span><b id="cartTotal">৳0.00</b></div><button class="primary-button full" id="checkoutButton">Continue to checkout →</button></div>
+  </aside>
+
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="drawer-heading"><div><span class="eyebrow">ALMOST THERE</span><h2 id="checkoutTitle">Delivery details</h2></div><button class="icon-button" id="closeCheckout" aria-label="Close checkout">✕</button></div>
+      <form id="checkoutForm">
+        <label>Full name<input name="name" required maxlength="120" placeholder="Your name"></label>
+        <label>Email address<input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>Phone number<input name="phone" required placeholder="01XXXXXXXXX"></label>
+        <label>Delivery address<textarea name="address" required rows="3" placeholder="House, road, area, city"></textarea></label>
+        <div class="checkout-total"><span>Order total</span><b id="checkoutTotal">৳0.00</b></div>
+        <button class="primary-button full" type="submit">Place order securely →</button>
+        <p class="form-note">Demo checkout · Cash on delivery</p>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
